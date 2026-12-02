@@ -1,0 +1,9 @@
+# gitleaks config: default rules, minus the invented keys used by the tests
+# (e.g. "hunter-key-0123456789"). Real keys only ever come from OSINT_RECON_*_KEY.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "fake API keys in unit tests"
+targetRules = ["generic-api-key"]
+paths = ['''^tests/test_[a-z_]+\.py$''']
